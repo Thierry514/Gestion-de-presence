@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Tableau de bord - Présence QR{% endblock %}
+
+{% block content %}
+<h2 class="mb-1"><i class="bi bi-speedometer2"></i> Tableau de bord</h2>
+<p class="text-muted">Statistiques du {{ today.strftime('%d/%m/%Y') }}</p>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary stat-card">
+            <div class="card-body">
+                <i class="bi bi-people fs-1"></i>
+                <h2 class="mt-2">{{ total_employees }}</h2>
+                <p class="mb-0">Employés actifs</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success stat-card">
+            <div class="card-body">
+                <i class="bi bi-check-circle fs-1"></i>
+                <h2 class="mt-2">{{ presents }}</h2>
+                <p class="mb-0">Présents aujourd'hui</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info stat-card">
+            <div class="card-body">
+                <i class="bi bi-door-open fs-1"></i>
+                <h2 class="mt-2">{{ termines }}</h2>
+                <p class="mb-0">Journées terminées</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-danger stat-card">
+            <div class="card-body">
+                <i class="bi bi-x-circle fs-1"></i>
+                <h2 class="mt-2">{{ absents }}</h2>
+                <p class="mb-0">Absents</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <a href="{{ url_for('scan') }}" class="card text-decoration-none action-card">
+            <div class="card-body text-center">
+                <i class="bi bi-camera fs-1 text-primary"></i>
+                <h5 class="mt-2">Scanner un QR Code</h5>
+                <p class="text-muted mb-0">Enregistrer une arrivée / un départ</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a href="{{ url_for('add_employee') }}" class="card text-decoration-none action-card">
+            <div class="card-body text-center">
+                <i class="bi bi-person-plus fs-1 text-success"></i>
+                <h5 class="mt-2">Ajouter un employé</h5>
+                <p class="text-muted mb-0">Créer une fiche + générer son QR code</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a href="{{ url_for('attendance_list') }}" class="card text-decoration-none action-card">
+            <div class="card-body text-center">
+                <i class="bi bi-table fs-1 text-warning"></i>
+                <h5 class="mt-2">Historique des présences</h5>
+                <p class="text-muted mb-0">Consulter et exporter en Excel</p>
+            </div>
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-white">
+        <i class="bi bi-clock-history"></i> Derniers pointages
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Employé</th>
+                    <th>Date</th>
+                    <th>Arrivée</th>
+                    <th>Départ</th>
+                    <th>Statut</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for a in recent %}
+                <tr>
+                    <td>{{ a.employee.nom_complet }}</td>
+                    <td>{{ a.date_jour.strftime('%d/%m/%Y') }}</td>
+                    <td>{{ a.heure_arrivee.strftime('%H:%M:%S') if a.heure_arrivee else '-' }}</td>
+                    <td>{{ a.heure_depart.strftime('%H:%M:%S') if a.heure_depart else '-' }}</td>
+                    <td>
+                        {% if a.statut == 'Terminé' %}
+                            <span class="badge bg-secondary">{{ a.statut }}</span>
+                        {% elif a.statut == 'Présent' %}
+                            <span class="badge bg-success">{{ a.statut }}</span>
+                        {% else %}
+                            <span class="badge bg-danger">{{ a.statut }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5" class="text-center text-muted py-3">Aucun pointage enregistré.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

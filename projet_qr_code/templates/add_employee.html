@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Ajouter un employé - Présence QR{% endblock %}
+
+{% block content %}
+<h2 class="mb-3"><i class="bi bi-person-plus"></i> Ajouter un employé</h2>
+
+<div class="card col-md-6">
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Matricule *</label>
+                <input type="text" name="matricule" class="form-control" required>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Nom *</label>
+                    <input type="text" name="nom" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Prénom *</label>
+                    <input type="text" name="prenom" class="form-control" required>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Département</label>
+                <input type="text" name="departement" class="form-control" placeholder="Ex: Informatique">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control">
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                <i class="bi bi-check-circle"></i> Enregistrer et générer le QR code
+            </button>
+            <a href="{{ url_for('employees') }}" class="btn btn-outline-secondary">Annuler</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

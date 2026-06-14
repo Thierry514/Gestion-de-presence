@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Historique des présences - Présence QR{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <h2 class="mb-0"><i class="bi bi-calendar-check"></i> Historique des présences</h2>
+
+    <div class="d-flex gap-2">
+        <form method="GET" class="d-flex gap-2">
+            <input type="date" name="date" value="{{ selected_date }}" class="form-control">
+            <button type="submit" class="btn btn-outline-primary">
+                <i class="bi bi-funnel"></i> Filtrer
+            </button>
+            {% if selected_date %}
+            <a href="{{ url_for('attendance_list') }}" class="btn btn-outline-secondary">
+                <i class="bi bi-x-circle"></i>
+            </a>
+            {% endif %}
+        </form>
+        <a href="{{ url_for('export_attendance', date=selected_date) }}" class="btn btn-success">
+            <i class="bi bi-file-earmark-excel"></i> Exporter en Excel
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0 align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Matricule</th>
+                    <th>Employé</th>
+                    <th>Département</th>
+                    <th>Date</th>
+                    <th>Heure arrivée</th>
+                    <th>Heure départ</th>
+                    <th>Statut</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in records %}
+                <tr>
+                    <td><code>{{ r.employee.matricule }}</code></td>
+                    <td>{{ r.employee.nom_complet }}</td>
+                    <td>{{ r.employee.departement or '-' }}</td>
+                    <td>{{ r.date_jour.strftime('%d/%m/%Y') }}</td>
+                    <td>{{ r.heure_arrivee.strftime('%H:%M:%S') if r.heure_arrivee else '-' }}</td>
+                    <td>{{ r.heure_depart.strftime('%H:%M:%S') if r.heure_depart else '-' }}</td>
+                    <td>
+                        {% if r.statut == 'Terminé' %}
+                            <span class="badge bg-secondary">{{ r.statut }}</span>
+                        {% elif r.statut == 'Présent' %}
+                            <span class="badge bg-success">{{ r.statut }}</span>
+                        {% else %}
+                            <span class="badge bg-danger">{{ r.statut }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="7" class="text-center text-muted py-3">Aucune présence enregistrée.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

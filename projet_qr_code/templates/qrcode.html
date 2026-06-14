@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}QR Code - {{ employee.nom_complet }}{% endblock %}
+
+{% block content %}
+<h2 class="mb-3"><i class="bi bi-qr-code"></i> QR Code de l'employé</h2>
+
+<div class="card col-md-5">
+    <div class="card-body text-center">
+        <h4>{{ employee.nom_complet }}</h4>
+        <p class="text-muted mb-1">Matricule : <code>{{ employee.matricule }}</code></p>
+        <p class="text-muted">Département : {{ employee.departement or '-' }}</p>
+
+        <img src="{{ url_for('static', filename='qrcodes/' + employee.qr_filename) }}"
+             alt="QR code de {{ employee.nom_complet }}" class="img-fluid border rounded p-2 my-3" style="max-width: 280px;">
+
+        <div class="d-grid gap-2">
+            <a href="{{ url_for('download_qrcode', emp_id=employee.id) }}" class="btn btn-primary">
+                <i class="bi bi-download"></i> Télécharger le QR code
+            </a>
+            <a href="{{ url_for('employees') }}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Retour à la liste
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-info col-md-5 mt-3">
+    <i class="bi bi-info-circle"></i>
+    Ce QR code est unique et personnel. Il doit être présenté à la caméra de
+    la page <strong>Scanner</strong> pour pointer l'arrivée et le départ.
+</div>
+{% endblock %}

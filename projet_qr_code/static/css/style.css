@@ -1,0 +1,52 @@
+body {
+    background-color: #f4f6f9;
+}
+
+.login-page {
+    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+    min-height: 100vh;
+}
+
+.stat-card {
+    border: none;
+    border-radius: 12px;
+    transition: transform 0.15s ease-in-out;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.action-card {
+    border-radius: 12px;
+    transition: transform 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    color: inherit;
+}
+
+.action-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+    color: inherit;
+}
+
+.card {
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+#reader {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#result-box.success {
+    border-left: 6px solid #198754;
+}
+
+#result-box.error {
+    border-left: 6px solid #dc3545;
+}
+
+.navbar-brand i {
+    margin-right: 4px;
+}
